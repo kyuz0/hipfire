@@ -1109,6 +1109,7 @@ class Engine {
     const bins = [
       ...(envBin ? [envBin] : []),
       resolve(__dirname, `../target/release/examples/daemon${exe}`),
+      resolve(__dirname, `../bin/daemon${exe}`),
       join(HIPFIRE_DIR, "bin", `daemon${exe}`),
     ];
     const bin = bins.find(p => existsSync(p));

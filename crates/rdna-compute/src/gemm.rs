@@ -234,7 +234,7 @@ impl Gpu {
         self.bind_thread()?;
         let (src, module) = kernels::gemm_mq4g256_lloyd_residual_wmma_for_arch(&self.arch_caps);
         self.ensure_kernel(module, src, "gemm_mq4g256_lloyd_residual_wmma")?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut a_ptr = a_raw.buf.as_ptr();
         let mut x_ptr = x_f16_ptr;
@@ -296,7 +296,7 @@ impl Gpu {
         self.bind_thread()?;
         let (src, module) = kernels::gemm_mq4g256_lloyd_residual_wmma_mb4_for_arch(&self.arch_caps);
         self.ensure_kernel(module, src, "gemm_mq4g256_lloyd_residual_wmma_mb4")?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut a_ptr = a_raw.buf.as_ptr();
         let mut x_ptr = x_f16_ptr;
@@ -354,7 +354,7 @@ impl Gpu {
         self.bind_thread()?;
         let (src, module) = kernels::gemm_mq4g256_lloyd_residual_wmma_mb2_for_arch(&self.arch_caps);
         self.ensure_kernel(module, src, "gemm_mq4g256_lloyd_residual_wmma_mb2")?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut a_ptr = a_raw.buf.as_ptr();
         let mut x_ptr = x_f16_ptr;
@@ -914,7 +914,7 @@ impl Gpu {
         }
         let (src, module) = kernels::gemm_mq3g256_lloyd_residual_wmma_for_arch(&self.arch_caps);
         self.ensure_kernel(module, src, "gemm_mq3g256_lloyd_residual_wmma")?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut a_ptr = a_raw.buf.as_ptr();
         let mut x_ptr = x_f16_ptr;
@@ -972,7 +972,7 @@ impl Gpu {
         self.bind_thread()?;
         let (src, module) = kernels::gemm_mq3g256_lloyd_residual_wmma_mb4_for_arch(&self.arch_caps);
         self.ensure_kernel(module, src, "gemm_mq3g256_lloyd_residual_wmma_mb4")?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut a_ptr = a_raw.buf.as_ptr();
         let mut x_ptr = x_f16_ptr;
@@ -2655,7 +2655,7 @@ impl Gpu {
             kernels::GEMM_QKVZA_HFQ3G256_DOT2_SRC,
             "gemm_qkvza_hfq3g256_dot2",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let func = &self.functions["gemm_qkvza_hfq3g256_dot2"];
 
         let mut aqkv = a_qkv.buf.as_ptr();
@@ -2733,7 +2733,7 @@ impl Gpu {
             kernels::GEMM_QKVZA_HFQ3G256_FP16_SRC,
             "gemm_qkvza_hfq3g256_fp16",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let func = &self.functions["gemm_qkvza_hfq3g256_fp16"];
 
         let mut aqkv = a_qkv.buf.as_ptr();
@@ -2811,7 +2811,7 @@ impl Gpu {
             kernels::GEMM_QKVZA_HFQ4G256_FP16_SRC,
             "gemm_qkvza_hfq4g256_fp16",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let func = &self.functions["gemm_qkvza_hfq4g256_fp16"];
 
         let mut aq = a_qkv.buf.as_ptr();
@@ -2891,7 +2891,7 @@ impl Gpu {
             kernels::GEMM_QKVZA_HFQ4G256_FP16_WAVE64_SRC,
             "gemm_qkvza_hfq4g256_fp16_wave64",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let func = &self.functions["gemm_qkvza_hfq4g256_fp16_wave64"];
 
         let mut aq = a_qkv.buf.as_ptr();
@@ -2972,7 +2972,7 @@ impl Gpu {
             kernels::GEMM_QKVZA_HFQ4G256_DOT2_SRC,
             "gemm_qkvza_hfq4g256_dot2",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let func = &self.functions["gemm_qkvza_hfq4g256_dot2"];
 
         let mut aq = a_qkv.buf.as_ptr();
@@ -3358,7 +3358,7 @@ impl Gpu {
             kernels::GEMM_QKV_HFQ3G256_DOT2_SRC,
             "gemm_qkv_hfq3g256_dot2",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let func = &self.functions["gemm_qkv_hfq3g256_dot2"];
 
         let mut aq = a_q.buf.as_ptr();
@@ -3429,7 +3429,7 @@ impl Gpu {
             kernels::GEMM_QKV_HFQ3G256_FP16_SRC,
             "gemm_qkv_hfq3g256_fp16",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let func = &self.functions["gemm_qkv_hfq3g256_fp16"];
 
         let mut aq = a_q.buf.as_ptr();
@@ -3586,7 +3586,7 @@ impl Gpu {
             kernels::GEMM_QKV_HFQ4G256_FP16_SRC,
             "gemm_qkv_hfq4g256_fp16",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let func = &self.functions["gemm_qkv_hfq4g256_fp16"];
 
         let mut aq = a_q.buf.as_ptr();
@@ -3659,7 +3659,7 @@ impl Gpu {
             kernels::GEMM_QKV_HFQ4G256_FP16_WAVE64_SRC,
             "gemm_qkv_hfq4g256_fp16_wave64",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let func = &self.functions["gemm_qkv_hfq4g256_fp16_wave64"];
 
         let mut aq = a_q.buf.as_ptr();
@@ -3732,7 +3732,7 @@ impl Gpu {
             kernels::GEMM_QKV_HFQ4G256_DOT2_SRC,
             "gemm_qkv_hfq4g256_dot2",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let func = &self.functions["gemm_qkv_hfq4g256_dot2"];
 
         let mut aq = a_q.buf.as_ptr();
@@ -3966,7 +3966,7 @@ impl Gpu {
             kernels::GEMM_GATE_UP_HFQ4G256_DOT2_SRC,
             "gemm_gate_up_hfq4g256_dot2",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let func = &self.functions["gemm_gate_up_hfq4g256_dot2"];
 
         let mut ag = a_gate.buf.as_ptr();
@@ -4117,7 +4117,7 @@ impl Gpu {
             kernels::GEMM_GATE_UP_HFQ3G256_DOT2_SRC,
             "gemm_gate_up_hfq3g256_dot2",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let func = &self.functions["gemm_gate_up_hfq3g256_dot2"];
 
         let mut ag = a_gate.buf.as_ptr();
@@ -4180,7 +4180,7 @@ impl Gpu {
             kernels::GEMM_GATE_UP_HFQ3G256_FP16_SRC,
             "gemm_gate_up_hfq3g256_fp16",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let func = &self.functions["gemm_gate_up_hfq3g256_fp16"];
 
         let mut ag = a_gate.buf.as_ptr();
@@ -5641,7 +5641,7 @@ impl Gpu {
             kernels::GEMM_GATE_UP_HFQ4G256_FP16_SRC,
             "gemm_gate_up_hfq4g256_fp16",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let func = &self.functions["gemm_gate_up_hfq4g256_fp16"];
 
         let mut ag = a_gate.buf.as_ptr();
@@ -5707,7 +5707,7 @@ impl Gpu {
             kernels::GEMM_GATE_UP_HFQ4G256_FP16_WAVE64_SRC,
             "gemm_gate_up_hfq4g256_fp16_wave64",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let func = &self.functions["gemm_gate_up_hfq4g256_fp16_wave64"];
 
         let mut ag = a_gate.buf.as_ptr();
@@ -5768,7 +5768,7 @@ impl Gpu {
     ) -> HipResult<()> {
         self.bind_thread()?;
         self.ensure_kernel("gemm_qkvza_hfq4g256_wmma", kernels::GEMM_QKVZA_HFQ4G256_WMMA_SRC, "gemm_qkvza_hfq4g256_wmma")?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut aq = a_qkv.buf.as_ptr();
         let mut az = a_z.buf.as_ptr();
@@ -5875,7 +5875,7 @@ impl Gpu {
             kernels::GEMM_QKVZA_HFP4G32_WMMA_SRC,
             "gemm_qkvza_hfp4g32_wmma",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut aq = a_qkv.buf.as_ptr();
         let mut az = a_z.buf.as_ptr();
@@ -5957,7 +5957,7 @@ impl Gpu {
             kernels::GEMM_QKVZA_HFP4G32_WMMA_GFX12_SRC,
             "gemm_qkvza_hfp4g32_wmma_gfx12",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut aq = a_qkv.buf.as_ptr();
         let mut az = a_z.buf.as_ptr();
@@ -6061,7 +6061,7 @@ impl Gpu {
                 qkv_m, z_m, beta_m, alpha_m, k, batch_size);
         }
         self.ensure_kernel("gemm_qkvza_hfq3g256_wmma", kernels::GEMM_QKVZA_HFQ3G256_WMMA_SRC, "gemm_qkvza_hfq3g256_wmma")?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut aq = a_qkv.buf.as_ptr();
         let mut az = a_z.buf.as_ptr();
@@ -6139,7 +6139,7 @@ impl Gpu {
     ) -> HipResult<()> {
         self.bind_thread()?;
         self.ensure_kernel("gemm_qkvza_hfq3g256_wmma_mb4", kernels::GEMM_QKVZA_HFQ3G256_WMMA_MB4_SRC, "gemm_qkvza_hfq3g256_wmma_mb4")?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut aq = a_qkv.buf.as_ptr();
         let mut az = a_z.buf.as_ptr();
@@ -6257,7 +6257,7 @@ impl Gpu {
             kernels::GEMM_QKVZA_HFQ3G256_WMMA_GFX12_SRC,
             "gemm_qkvza_hfq3g256_wmma_gfx12",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut aq = a_qkv.buf.as_ptr();
         let mut az = a_z.buf.as_ptr();
@@ -6339,7 +6339,7 @@ impl Gpu {
             kernels::GEMM_QKVZA_HFQ4G256_WMMA_GFX12_SRC,
             "gemm_qkvza_hfq4g256_wmma_gfx12",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut aq = a_qkv.buf.as_ptr();
         let mut az = a_z.buf.as_ptr();
@@ -6419,7 +6419,7 @@ impl Gpu {
     ) -> HipResult<()> {
         self.bind_thread()?;
         self.ensure_kernel("gemm_qkv_hfq4g256_wmma", kernels::GEMM_QKV_HFQ4G256_WMMA_SRC, "gemm_qkv_hfq4g256_wmma")?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut aq = a_q.buf.as_ptr();
         let mut ak = a_k.buf.as_ptr();
@@ -6509,7 +6509,7 @@ impl Gpu {
                 a_q, a_k, a_v, x, y_q, y_k, y_v, q_m, k_m, v_m, k, batch_size);
         }
         self.ensure_kernel("gemm_qkv_hfq3g256_wmma", kernels::GEMM_QKV_HFQ3G256_WMMA_SRC, "gemm_qkv_hfq3g256_wmma")?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut aq = a_q.buf.as_ptr();
         let mut ak = a_k.buf.as_ptr();
@@ -6578,7 +6578,7 @@ impl Gpu {
     ) -> HipResult<()> {
         self.bind_thread()?;
         self.ensure_kernel("gemm_qkv_hfq3g256_wmma_mb4", kernels::GEMM_QKV_HFQ3G256_WMMA_MB4_SRC, "gemm_qkv_hfq3g256_wmma_mb4")?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut aq = a_q.buf.as_ptr();
         let mut ak = a_k.buf.as_ptr();
@@ -6656,7 +6656,7 @@ impl Gpu {
             kernels::GEMM_QKV_HFQ4G256_WMMA_GFX12_SRC,
             "gemm_qkv_hfq4g256_wmma_gfx12",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut aq = a_q.buf.as_ptr();
         let mut ak = a_k.buf.as_ptr();
@@ -6771,7 +6771,7 @@ impl Gpu {
             kernels::GEMM_QKV_HFP4G32_WMMA_SRC,
             "gemm_qkv_hfp4g32_wmma",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut aq = a_q.buf.as_ptr();
         let mut ak = a_k.buf.as_ptr();
@@ -6848,7 +6848,7 @@ impl Gpu {
             kernels::GEMM_QKV_HFP4G32_WMMA_GFX12_SRC,
             "gemm_qkv_hfp4g32_wmma_gfx12",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut aq = a_q.buf.as_ptr();
         let mut ak = a_k.buf.as_ptr();
@@ -7021,7 +7021,7 @@ impl Gpu {
             kernels::GEMM_HFP4G32_RESIDUAL_WMMA_SRC,
             "gemm_hfp4g32_residual_wmma",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut ap = a.buf.as_ptr();
         let mut xp = x_f16_ptr;
@@ -7076,7 +7076,7 @@ impl Gpu {
             kernels::GEMM_HFP4G32_RESIDUAL_WMMA_GFX12_SRC,
             "gemm_hfp4g32_residual_wmma_gfx12",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut ap = a.buf.as_ptr();
         let mut xp = x_f16_ptr;
@@ -7149,7 +7149,7 @@ impl Gpu {
             kernels::GEMM_GATE_UP_HFP4G32_WMMA_SRC,
             "gemm_gate_up_hfp4g32_wmma",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut ag = a_gate.buf.as_ptr();
         let mut au = a_up.buf.as_ptr();
@@ -7215,7 +7215,7 @@ impl Gpu {
             kernels::GEMM_GATE_UP_HFP4G32_WMMA_GFX12_SRC,
             "gemm_gate_up_hfp4g32_wmma_gfx12",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut ag = a_gate.buf.as_ptr();
         let mut au = a_up.buf.as_ptr();
@@ -7313,7 +7313,7 @@ impl Gpu {
                                  16, 32),
             };
         self.ensure_kernel(kernel_name, kernel_src, kernel_name)?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut ag = a_gate.buf.as_ptr();
         let mut au = a_up.buf.as_ptr();
@@ -7385,7 +7385,7 @@ impl Gpu {
             kernels::GEMM_QKV_HFQ3G256_WMMA_GFX12_SRC,
             "gemm_qkv_hfq3g256_wmma_gfx12",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut aq = a_q.buf.as_ptr();
         let mut ak = a_k.buf.as_ptr();
@@ -7467,7 +7467,7 @@ impl Gpu {
                 a_gate, a_up, x, y_gate, y_up, gate_m, up_m, k, batch_size);
         }
         self.ensure_kernel("gemm_gate_up_hfq3g256_wmma", kernels::GEMM_GATE_UP_HFQ3G256_WMMA_SRC, "gemm_gate_up_hfq3g256_wmma")?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut ag = a_gate.buf.as_ptr();
         let mut au = a_up.buf.as_ptr();
@@ -7529,7 +7529,7 @@ impl Gpu {
     ) -> HipResult<()> {
         self.bind_thread()?;
         self.ensure_kernel("gemm_gate_up_hfq3g256_wmma_mb4", kernels::GEMM_GATE_UP_HFQ3G256_WMMA_MB4_SRC, "gemm_gate_up_hfq3g256_wmma_mb4")?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut ag = a_gate.buf.as_ptr();
         let mut au = a_up.buf.as_ptr();
@@ -7596,7 +7596,7 @@ impl Gpu {
             kernels::GEMM_GATE_UP_HFQ3G256_WMMA_GFX12_SRC,
             "gemm_gate_up_hfq3g256_wmma_gfx12",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut ag = a_gate.buf.as_ptr();
         let mut au = a_up.buf.as_ptr();
@@ -7690,7 +7690,7 @@ impl Gpu {
             kernels::GEMM_GATE_UP_HFQ4G256_WMMA_GFX12_SRC,
             "gemm_gate_up_hfq4g256_wmma_gfx12",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut ag = a_gate.buf.as_ptr();
         let mut au = a_up.buf.as_ptr();
@@ -7771,7 +7771,7 @@ impl Gpu {
             kernels::GEMM_HFQ4G256_RESIDUAL_WMMA_GFX12_SRC,
             "gemm_hfq4g256_residual_wmma_gfx12",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut a_ptr = a_raw.buf.as_ptr();
         let mut x_ptr = x_f16_ptr;
@@ -9456,7 +9456,7 @@ impl Gpu {
             kernels::GEMM_HFQ3G256_RESIDUAL_DOT2_SRC,
             "gemm_hfq3g256_residual_dot2",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let func = &self.functions["gemm_hfq3g256_residual_dot2"];
 
         let mut ap = a_raw.buf.as_ptr();
@@ -9510,7 +9510,7 @@ impl Gpu {
             kernels::GEMM_HFQ3G256_RESIDUAL_FP16_SRC,
             "gemm_hfq3g256_residual_fp16",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let func = &self.functions["gemm_hfq3g256_residual_fp16"];
 
         let mut ap = a_raw.buf.as_ptr();
@@ -9561,7 +9561,7 @@ impl Gpu {
     ) -> HipResult<()> {
         self.bind_thread()?;
         self.ensure_kernel("gemm_hfq4g256_residual_fp16", kernels::GEMM_HFQ4G256_RESIDUAL_FP16_SRC, "gemm_hfq4g256_residual_fp16")?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         // FP16 GEMM
         let func = &self.functions["gemm_hfq4g256_residual_fp16"];
@@ -9622,7 +9622,7 @@ impl Gpu {
             kernels::GEMM_HFQ4G256_RESIDUAL_MFMA_GFX942_SRC,
             "gemm_hfq4g256_residual_mfma_gfx942",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let mut a_ptr = a_raw.buf.as_ptr();
         let mut x_ptr = x_f16_ptr;
         let mut y_ptr = y.buf.as_ptr();
@@ -9677,7 +9677,7 @@ impl Gpu {
             kernels::GEMM_HFQ4G256_RESIDUAL_MFMA_V2_GFX942_SRC,
             "gemm_hfq4g256_residual_mfma_v2_gfx942",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let mut a_ptr = a_raw.buf.as_ptr();
         let mut x_ptr = x_f16_ptr;
         let mut y_ptr = y.buf.as_ptr();
@@ -9732,7 +9732,7 @@ impl Gpu {
             kernels::GEMM_HFQ4G256_RESIDUAL_MFMA_V3_GFX942_SRC,
             "gemm_hfq4g256_residual_mfma_v3_gfx942",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let mut a_ptr = a_raw.buf.as_ptr();
         let mut x_ptr = x_f16_ptr;
         let mut y_ptr = y.buf.as_ptr();
@@ -9787,7 +9787,7 @@ impl Gpu {
             kernels::GEMM_HFQ4G256_RESIDUAL_MFMA_V4_GFX942_SRC,
             "gemm_hfq4g256_residual_mfma_v4_gfx942",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let mut a_ptr = a_raw.buf.as_ptr();
         let mut x_ptr = x_f16_ptr;
         let mut y_ptr = y.buf.as_ptr();
@@ -9838,7 +9838,7 @@ impl Gpu {
     ) -> HipResult<()> {
         self.bind_thread()?;
         self.ensure_kernel("gemm_hfq4g256_residual_fp16_wave64", kernels::GEMM_HFQ4G256_RESIDUAL_FP16_WAVE64_SRC, "gemm_hfq4g256_residual_fp16_wave64")?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let func = &self.functions["gemm_hfq4g256_residual_fp16_wave64"];
         let mut a_ptr = a_raw.buf.as_ptr();
@@ -10747,7 +10747,7 @@ impl Gpu {
                          kernels::GEMM_HFQ4G256_RESIDUAL_WMMA_KSPLIT_SRC, 32u32, 16usize, 4u32),
         };
         self.ensure_kernel(kernel_name, kernel_src, kernel_name)?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut a_ptr = a_raw.buf.as_ptr();
         let mut x_ptr = x_f16_ptr;
@@ -10834,7 +10834,7 @@ impl Gpu {
             return self.gemm_hfq3g256_residual_wmma_gfx12(a_raw, x, y, m, k, batch_size);
         }
         self.ensure_kernel("gemm_hfq3g256_residual_wmma", kernels::GEMM_HFQ3G256_RESIDUAL_WMMA_SRC, "gemm_hfq3g256_residual_wmma")?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut a_ptr = a_raw.buf.as_ptr();
         let mut x_ptr = x_f16_ptr;
@@ -10887,7 +10887,7 @@ impl Gpu {
     ) -> HipResult<()> {
         self.bind_thread()?;
         self.ensure_kernel("gemm_hfq3g256_residual_wmma_mb4", kernels::GEMM_HFQ3G256_RESIDUAL_WMMA_MB4_SRC, "gemm_hfq3g256_residual_wmma_mb4")?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut a_ptr = a_raw.buf.as_ptr();
         let mut x_ptr = x_f16_ptr;
@@ -10947,7 +10947,7 @@ impl Gpu {
             kernels::GEMM_HFQ3G256_RESIDUAL_WMMA_GFX12_SRC,
             "gemm_hfq3g256_residual_wmma_gfx12",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut a_ptr = a_raw.buf.as_ptr();
         let mut x_ptr = x_f16_ptr;
@@ -11693,7 +11693,7 @@ impl Gpu {
             Some(stream) => self.hip.memset_async(&y.buf, 0, batch_size * m * 4, stream)?,
             None => self.hip.memset(&y.buf, 0, batch_size * m * 4)?,
         }
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let wp = w_f16.buf.as_ptr();
         let xp = x_f16_ptr;
@@ -12044,7 +12044,7 @@ impl Gpu {
     ) -> HipResult<()> {
         self.bind_thread()?;
         self.ensure_kernel("gemm_hfq6g256_residual_fp16", kernels::GEMM_HFQ6G256_RESIDUAL_FP16_SRC, "gemm_hfq6g256_residual_fp16")?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         // FP16 GEMM
         let func = &self.functions["gemm_hfq6g256_residual_fp16"];
@@ -12099,7 +12099,7 @@ impl Gpu {
         let (kernel_name, kernel_src, block_size, row_step) =
             ("gemm_hfq6g256_residual_wmma_k2", kernels::GEMM_HFQ6G256_RESIDUAL_WMMA_K2_SRC, 32u32, 16usize);
         self.ensure_kernel(kernel_name, kernel_src, kernel_name)?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         // WMMA GEMM
         let func = &self.functions[kernel_name];
@@ -12161,7 +12161,7 @@ impl Gpu {
             kernels::GEMM_HFQ6G256_RESIDUAL_WMMA_GFX12_SRC,
             "gemm_hfq6g256_residual_wmma_gfx12",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut a_ptr = a_raw.buf.as_ptr();
         let mut x_ptr = x_f16_ptr;
@@ -12316,7 +12316,7 @@ impl Gpu {
             kernels::GEMM_QKVZA_HFQ6G256_FP16_SRC,
             "gemm_qkvza_hfq6g256_fp16",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let func = &self.functions["gemm_qkvza_hfq6g256_fp16"];
 
         let mut aq = a_qkv.buf.as_ptr();
@@ -12474,7 +12474,7 @@ impl Gpu {
             kernels::GEMM_QKVZA_HFQ6G256_DOT2_SRC,
             "gemm_qkvza_hfq6g256_dot2",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let func = &self.functions["gemm_qkvza_hfq6g256_dot2"];
 
         let mut aq = a_qkv.buf.as_ptr();
@@ -12535,7 +12535,7 @@ impl Gpu {
     ) -> HipResult<()> {
         self.bind_thread()?;
         self.ensure_kernel("gemm_qkvza_hfq6g256_wmma", kernels::GEMM_QKVZA_HFQ6G256_WMMA_SRC, "gemm_qkvza_hfq6g256_wmma")?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut aq = a_qkv.buf.as_ptr();
         let mut az = a_z.buf.as_ptr();
@@ -12621,7 +12621,7 @@ impl Gpu {
             kernels::GEMM_QKVZA_HFQ6G256_WMMA_GFX12_SRC,
             "gemm_qkvza_hfq6g256_wmma_gfx12",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut aq = a_qkv.buf.as_ptr();
         let mut az = a_z.buf.as_ptr();
@@ -12793,7 +12793,7 @@ impl Gpu {
             kernels::GEMM_QKV_HFQ6G256_FP16_SRC,
             "gemm_qkv_hfq6g256_fp16",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let func = &self.functions["gemm_qkv_hfq6g256_fp16"];
 
         let mut aq = a_q.buf.as_ptr();
@@ -12935,7 +12935,7 @@ impl Gpu {
             kernels::GEMM_QKV_HFQ6G256_DOT2_SRC,
             "gemm_qkv_hfq6g256_dot2",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let func = &self.functions["gemm_qkv_hfq6g256_dot2"];
 
         let mut aq = a_q.buf.as_ptr();
@@ -12990,7 +12990,7 @@ impl Gpu {
     ) -> HipResult<()> {
         self.bind_thread()?;
         self.ensure_kernel("gemm_qkv_hfq6g256_wmma", kernels::GEMM_QKV_HFQ6G256_WMMA_SRC, "gemm_qkv_hfq6g256_wmma")?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut aq = a_q.buf.as_ptr();
         let mut ak = a_k.buf.as_ptr();
@@ -13069,7 +13069,7 @@ impl Gpu {
             kernels::GEMM_QKV_HFQ6G256_WMMA_GFX12_SRC,
             "gemm_qkv_hfq6g256_wmma_gfx12",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut aq = a_q.buf.as_ptr();
         let mut ak = a_k.buf.as_ptr();
@@ -13227,7 +13227,7 @@ impl Gpu {
             kernels::GEMM_GATE_UP_HFQ6G256_FP16_SRC,
             "gemm_gate_up_hfq6g256_fp16",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let func = &self.functions["gemm_gate_up_hfq6g256_fp16"];
 
         let mut ag = a_gate.buf.as_ptr();
@@ -13354,7 +13354,7 @@ impl Gpu {
             kernels::GEMM_GATE_UP_HFQ6G256_DOT2_SRC,
             "gemm_gate_up_hfq6g256_dot2",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
         let func = &self.functions["gemm_gate_up_hfq6g256_dot2"];
 
         let mut ag = a_gate.buf.as_ptr();
@@ -13403,7 +13403,7 @@ impl Gpu {
     ) -> HipResult<()> {
         self.bind_thread()?;
         self.ensure_kernel("gemm_gate_up_hfq6g256_wmma", kernels::GEMM_GATE_UP_HFQ6G256_WMMA_SRC, "gemm_gate_up_hfq6g256_wmma")?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut ag = a_gate.buf.as_ptr();
         let mut au = a_up.buf.as_ptr();
@@ -13475,7 +13475,7 @@ impl Gpu {
             kernels::GEMM_GATE_UP_HFQ6G256_WMMA_GFX12_SRC,
             "gemm_gate_up_hfq6g256_wmma_gfx12",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut ag = a_gate.buf.as_ptr();
         let mut au = a_up.buf.as_ptr();
@@ -13732,7 +13732,7 @@ impl Gpu {
             kernels::GEMM_Q8_0_WMMA_GFX12_SRC,
             "gemm_q8_0_wmma_gfx12",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut a_p = a.buf.as_ptr();
         let mut xp = x_f16_ptr;
@@ -13801,7 +13801,7 @@ impl Gpu {
             kernels::GEMM_QKVZA_Q8_0_WMMA_SRC,
             "gemm_qkvza_q8_0_wmma",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut a_qkv_p = a_qkv.buf.as_ptr();
         let mut a_z_p = a_z.buf.as_ptr();
@@ -13888,7 +13888,7 @@ impl Gpu {
             kernels::GEMM_GATE_UP_Q8_0_WMMA_SRC,
             "gemm_gate_up_q8_0_wmma",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut a_g = a_gate.buf.as_ptr();
         let mut a_u = a_up.buf.as_ptr();
@@ -13962,7 +13962,7 @@ impl Gpu {
             kernels::GEMM_Q8_0_RESIDUAL_WMMA_SRC,
             "gemm_q8_0_residual_wmma",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut a_p = a.buf.as_ptr();
         let mut xp = x_f16_ptr;
@@ -14028,7 +14028,7 @@ impl Gpu {
             kernels::GEMM_QKV_Q8_0_WMMA_SRC,
             "gemm_qkv_q8_0_wmma",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut aq = a_q.buf.as_ptr();
         let mut ak = a_k.buf.as_ptr();
@@ -14109,7 +14109,7 @@ impl Gpu {
             kernels::GEMM_QKV_Q8_0_WMMA_GFX12_SRC,
             "gemm_qkv_q8_0_wmma_gfx12",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut aq = a_q.buf.as_ptr();
         let mut ak = a_k.buf.as_ptr();
@@ -14185,7 +14185,7 @@ impl Gpu {
             kernels::GEMM_QKVZA_Q8_0_WMMA_GFX12_SRC,
             "gemm_qkvza_q8_0_wmma_gfx12",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut a_qkv_p = a_qkv.buf.as_ptr();
         let mut a_z_p = a_z.buf.as_ptr();
@@ -14266,7 +14266,7 @@ impl Gpu {
             kernels::GEMM_GATE_UP_Q8_0_WMMA_GFX12_SRC,
             "gemm_gate_up_q8_0_wmma_gfx12",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut a_g = a_gate.buf.as_ptr();
         let mut a_u = a_up.buf.as_ptr();
@@ -14336,7 +14336,7 @@ impl Gpu {
             kernels::GEMM_Q8_0_RESIDUAL_WMMA_GFX12_SRC,
             "gemm_q8_0_residual_wmma_gfx12",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut a_p = a.buf.as_ptr();
         let mut xp = x_f16_ptr;
@@ -15144,7 +15144,7 @@ impl Gpu {
             kernels::GEMM_HFQ4G256_LMHEAD_WMMA_GFX12_SRC,
             "gemm_hfq4g256_lmhead_wmma_gfx12",
         )?;
-        let x_f16_ptr = self.ensure_fp16_x(x, batch_size * k)?;
+        let x_f16_ptr = if x.dtype == DType::F16 { x.buf.as_ptr() } else { self.ensure_fp16_x(x, batch_size * k)? };
 
         let mut a_ptr = a_raw.buf.as_ptr();
         let mut x_ptr = x_f16_ptr;
